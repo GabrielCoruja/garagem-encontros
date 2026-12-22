@@ -17,14 +17,18 @@ export class PassCard {
   readonly meet = input.required<Meet>();
   readonly draft = input.required<Draft>();
   readonly pass = input<Pass>();
+  /** A API recusou este rascunho. */
+  readonly refused = input(false);
   protected readonly text = { capital, fullDate, plate };
 
+  protected readonly full = computed(() => this.meet().registrations >= this.meet().capacity);
   protected readonly name = computed(() => firstName(this.pass()?.attendeeName ?? this.draft().name) || 'seu nome');
   protected readonly nameSize = computed(() => (this.name().length <= 11 ? 40 : this.name().length <= 15 ? 30 : 20));
 
   protected readonly state = computed(() => {
     const pass = this.pass();
     if (pass) return describePass(pass);
+    if (this.refused()) return { title: 'Credencial barrada', text: this.full() ? `As ${this.meet().capacity} vagas já têm dono.` : 'O servidor não aceitou esta inscrição.', tone: 'bad' };
     return { title: 'Rascunho', text: this.draft().needsCar ? 'Confirme para a Locadora escolher o carro.' : 'Confirme para garantir a vaga.', tone: 'draft' };
   });
 

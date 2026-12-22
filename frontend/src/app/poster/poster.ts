@@ -1,6 +1,7 @@
 import { Component, computed, inject, output, signal } from '@angular/core';
 import { Meets } from '../core/meets';
 import { capital, countdown, fullDate, placesText } from '../core/text';
+import { DARE } from '../core/transport';
 import { Seats } from './seats';
 
 /** O painel de LED no miolo do circuito, com o encontro escolhido. */
@@ -12,6 +13,7 @@ import { Seats } from './seats';
 })
 export class Poster {
   protected readonly meets = inject(Meets);
+  protected readonly dare = inject(DARE);
   protected readonly text = { capital, countdown, fullDate, placesText };
   readonly join = output<void>();
   readonly edit = output<number | null>();

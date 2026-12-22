@@ -3,7 +3,7 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { firstValueFrom, forkJoin } from 'rxjs';
 import type { Category, FieldErrors, Meet, MeetRequest, Pass, PassRequest } from './models';
 import { daysUntil, translate } from './text';
-import { listen } from './transport';
+import { DARE, listen } from './transport';
 
 const STORAGE_KEY = 'garagem-encontros:credenciais';
 
@@ -24,7 +24,8 @@ const remembered = (): string[] => {
 @Injectable({ providedIn: 'root' })
 export class Meets {
   private readonly http = inject(HttpClient);
-  private readonly passIds = signal(remembered());
+  private readonly dare = inject(DARE); // no desafio nada fica guardado, nem aparece o que já estava
+  private readonly passIds = signal(this.dare ? [] : remembered());
 
   private readonly all = signal<Meet[]>([]);
   readonly categories = signal<Category[]>([]);
@@ -44,6 +45,8 @@ export class Meets {
 
   async open(): Promise<void> {
     await this.refresh();
+    // O desafio do portfólio começa no encontro que lotou.
+    if (this.dare) this.selectedId.set(this.season().find((meet) => meet.registrations >= meet.capacity)?.id ?? null);
     let timer: ReturnType<typeof setTimeout> | undefined;
     // Várias mudanças seguidas viram uma busca só.
     listen(() => { clearTimeout(timer); timer = setTimeout(() => this.refresh(), 60); });
@@ -66,6 +69,8 @@ export class Meets {
       this.passId.set(answer.value.id);
       this.notice.set(null);
       await this.refresh();
+    } else if (Object.keys(answer.errors).length === 0) {
+      await this.refresh(); // a tela estava atrasada: mostra as vagas de agora
     }
     return answer;
   }
@@ -110,6 +115,7 @@ export class Meets {
 
   private remember(ids: string[]): void {
     this.passIds.set(ids);
+    if (this.dare) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
     } catch {

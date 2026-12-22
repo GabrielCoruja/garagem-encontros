@@ -21,7 +21,7 @@ describe('datas', () => {
 
 describe('frases', () => {
   it('fala das vagas', () => {
-    expect([placesText(40, 31), placesText(24, 23), placesText(10, 10)]).toEqual(['Restam 9 vagas', 'Resta 1 vaga', 'Lotado']);
+    expect([placesText(40, 31), placesText(24, 23), placesText(10, 10)]).toEqual(['Restam 9 vagas de 40', 'Resta 1 vaga de 24', 'Lotado, 10 de 10']);
   });
 
   it('usa o artigo certo para cada carro', () => {

@@ -44,8 +44,8 @@ export function countdown(iso: string, now = today()): string {
 
 export function placesText(capacity: number, registrations: number): string {
   const free = capacity - registrations;
-  if (free <= 0) return 'Lotado';
-  return free === 1 ? 'Resta 1 vaga' : `Restam ${free} vagas`;
+  if (free <= 0) return `Lotado, ${registrations} de ${capacity}`;
+  return `${free === 1 ? 'Resta 1 vaga' : `Restam ${free} vagas`} de ${capacity}`;
 }
 
 export const CAR_CATEGORIES: Record<CarCategory, string> = {

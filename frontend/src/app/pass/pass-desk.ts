@@ -6,7 +6,7 @@ import { CarSide } from '../cars/car-side';
 import { Meets } from '../core/meets';
 import type { FieldErrors, Pass } from '../core/models';
 import { CAR_CATEGORIES, firstName, ledDay } from '../core/text';
-import { isDemo } from '../core/transport';
+import { DARE, isDemo } from '../core/transport';
 import { PassCard, type Draft } from './pass-card';
 
 /** Balcão de credenciais: o formulário de um lado e a credencial se formando do outro. */
@@ -20,6 +20,7 @@ export class PassDesk {
   protected readonly meets = inject(Meets);
   protected readonly text = { firstName, ledDay };
   protected readonly isDemo = isDemo;
+  protected readonly dare = inject(DARE);
   protected readonly kinds = Object.entries(CAR_CATEGORIES) as Array<[Kind, string]>;
 
   protected readonly form = inject(NonNullableFormBuilder).group({
@@ -40,7 +41,19 @@ export class PassDesk {
   /** Credencial aberta mostra o encontro dela. Rascunho mostra o que está escolhido no circuito. */
   protected readonly meet = computed(() => this.meets.pass()?.event ?? this.meets.selected());
 
+  /** A API disse não a este rascunho. Mudou o texto ou o encontro, a recusa deixa de valer. */
+  private readonly attempt = computed(() => `${this.meets.selected()?.id} ${JSON.stringify(this.typed())}`);
+  private readonly refusal = signal<string | null>(null);
+  protected readonly refused = computed(() => this.refusal() === this.attempt());
+
   private readonly nameField = viewChild<ElementRef<HTMLInputElement>>('nameField');
+
+  constructor() {
+    // No desafio a ficha já vem pronta: o que interessa é a vaga.
+    if (!this.dare) return;
+    this.form.patchValue({ needsCar: false });
+    this.fillExample();
+  }
 
   /** Chamado pelo "Quero ir" do cartaz. */
   begin(): void {
@@ -70,10 +83,12 @@ export class PassDesk {
     if (!meet || Object.keys(found).length > 0) return;
 
     this.busy.set(true);
+    this.refusal.set(null);
     const answer = await this.meets.join(meet, { ...request, preferredCategory: request.needsCar ? request.preferredCategory : null });
     this.busy.set(false);
-    if (answer.ok) this.form.patchValue({ attendeeName: '', email: '' });
-    else this.errors.set(answer.errors);
+    if (answer.ok) { this.form.patchValue({ attendeeName: '', email: '' }); return; }
+    this.errors.set(answer.errors);
+    if (Object.keys(answer.errors).length === 0) this.refusal.set(this.attempt());
   }
 
   protected open(pass: Pass): void {

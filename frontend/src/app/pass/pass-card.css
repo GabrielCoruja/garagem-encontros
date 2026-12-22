@@ -22,7 +22,9 @@ h3 { font-size: 1.375rem; line-height: 1.12; }
 [data-tone="wait"]::before { background: #ffa51f; box-shadow: 0 0 0 4px rgb(255 165 31 / .3); animation: pisca 1s infinite steps(2); }
 @keyframes pisca { 50% { opacity: .25; } }
 .card--off { filter: saturate(.35) brightness(.82); }
-.card--off .card__screen .led { color: var(--led-vermelho); }
+:is(.card--off, .card--refused) .card__screen .led { color: var(--led-vermelho); }
+.card__stamp { position: absolute; left: 50%; bottom: 122px; padding: 9px 22px 10px; border: 5px solid #e23a24; border-radius: 14px; color: #c42a15; background: rgb(255 255 255 / .8); font: 700 2.1rem/1 var(--fonte-titulo); letter-spacing: -.01em; translate: -50% 0; rotate: -9deg; animation: carimba .34s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes carimba { from { transform: scale(2.2); opacity: 0; } }
 /* No celular a credencial fica embaixo do formulário, e a fita não pode cobrir os botões */
 @media (max-width: 899px) {
   .lanyard { top: 0; height: 112px; mask-image: linear-gradient(transparent, #000 50%); }

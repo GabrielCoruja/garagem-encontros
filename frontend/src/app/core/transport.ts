@@ -1,4 +1,5 @@
 import { HttpErrorResponse, type HttpInterceptorFn, type HttpRequest, HttpResponse } from '@angular/common/http';
+import { InjectionToken } from '@angular/core';
 import { from } from 'rxjs';
 
 declare global {
@@ -53,3 +54,5 @@ export function listen(listener: () => void): () => void {
 }
 
 export const isDemo = !api;
+/** Desafio do portfólio: "?desafio" no endereço, só na demonstração. */
+export const DARE = new InjectionToken<boolean>('desafio', { providedIn: 'root', factory: () => isDemo && new URLSearchParams(location.search).has('desafio') });

@@ -15,6 +15,8 @@ Encontros é um dos quatro sistemas da [Garagem Coruja](https://github.com/Gabri
 
 Ela roda sem instalar nada, com os quatro back-ends simulados no navegador.
 
+**Quer tentar quebrar?** O [desafio](https://gabrielcoruja.github.io/garagem-encontros/?desafio) é este: entre em um encontro lotado.
+
 ![Temporada desenhada como um circuito, com um painel de LED no centro anunciando o próximo encontro](docs/tela.webp)
 
 ## O que ele faz

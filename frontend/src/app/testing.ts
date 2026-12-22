@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { Category, Meet, Pass } from './core/models';
+import { DARE } from './core/transport';
 import { today } from './core/text';
 
 export const trackDay: Category = { id: 1, name: 'Track day' };
@@ -26,8 +27,8 @@ export const waiting: Pass = {
 export const withOpala: Pass = { ...waiting, status: 'CONFIRMED', car: { licensePlateId: 'DEF-5678', name: 'Opala' } };
 
 /** Prepara a API de mentira. `answer` responde às buscas que a tela faz a cada mudança. */
-export function setup() {
-  TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideHttpClient(), provideHttpClientTesting()] });
+export function setup(dare = false) {
+  TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideHttpClient(), provideHttpClientTesting(), { provide: DARE, useValue: dare }] });
   const http = TestBed.inject(HttpTestingController);
   const settle = () => new Promise((resolve) => { setTimeout(resolve, 5); });
   const answer = async (meets: Meet[], passes: Pass[] = []) => {

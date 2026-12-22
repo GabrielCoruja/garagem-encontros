@@ -7,10 +7,10 @@
       <p class="board__where"><strong>{{ meet.location }}</strong>@if (meet.description) {<span>. {{ meet.description }}</span>}</p>
       <div class="board__seats">
         <app-seats [capacity]="meet.capacity" [taken]="meet.registrations" [mine]="mine()" />
-        <p>{{ text.placesText(meet.capacity, meet.registrations) }} de {{ meet.capacity }}</p>
+        <p>{{ text.placesText(meet.capacity, meet.registrations) }}</p>
       </div>
       <div class="board__act">
-        <button type="button" class="botao" [disabled]="meet.registrations >= meet.capacity" (click)="join.emit()">{{ meet.registrations >= meet.capacity ? 'Sem vagas' : 'Quero ir' }}</button>
+        <button type="button" class="botao" [disabled]="meet.registrations >= meet.capacity && !dare" (click)="join.emit()">{{ meet.registrations < meet.capacity ? 'Quero ir' : dare ? 'Quero ir mesmo assim' : 'Sem vagas' }}</button>
         @if (asking()) {
           <span class="board__sure">Tirar da temporada? <button type="button" class="link" (click)="remove()">Tirar</button> <button type="button" class="link" (click)="ask(null)">Deixar</button></span>
         } @else {

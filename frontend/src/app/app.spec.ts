@@ -4,9 +4,9 @@ import { Meets } from './core/meets';
 import type { Meet, Pass } from './core/models';
 import { hills, past, setup, summer, trackDay, waiting, withOpala } from './testing';
 
-async function open(season: Meet[] = [summer, hills, past], passes: Pass[] = []) {
+async function open(season: Meet[] = [summer, hills, past], passes: Pass[] = [], dare = false) {
   localStorage.setItem('garagem-encontros:credenciais', JSON.stringify(passes.map(({ id }) => id)));
-  const tools = setup();
+  const tools = setup(dare);
   const fixture = TestBed.createComponent(App);
   await tools.answer(season, passes);
   await fixture.whenStable();
@@ -94,14 +94,23 @@ describe('credencial', () => {
   });
 
   it('mostra a recusa quando a última vaga foi embora', async () => {
-    const { http, click, type, text, settle, fixture } = await open();
+    const { http, click, type, text, settle, fixture, answer } = await open();
     type('#pass-name', 'Marina Duarte');
     type('#pass-email', 'marina@email.com');
     await click('Confirmar presença');
     http.expectOne('/events/1/registrations').flush({ message: 'Event is full' }, { status: 409, statusText: 'Conflict' });
     await settle();
+    await answer([{ ...summer, registrations: 40 }, hills]);
     await fixture.whenStable();
     expect(text('.notice')).toBe('Este encontro acabou de lotar.');
+    expect(text('form .campo__erro[role="alert"]')).toBe('Este encontro acabou de lotar.');
+    expect(text('.card__state strong')).toBe('Credencial barrada');
+    expect(text('.card__stamp')).toBe('Lotado');
+
+    // Mudou o rascunho: a credencial volta a ser só um rascunho.
+    type('#pass-name', 'Outra Pessoa');
+    await fixture.whenStable();
+    expect(text('.card__state strong')).toBe('Rascunho');
   });
 
   it('lembra das credenciais e esquece as que não existem mais', async () => {
@@ -116,6 +125,35 @@ describe('credencial', () => {
     await settle();
     await fixture.whenStable();
     expect(fixture.nativeElement.querySelectorAll('.mine li')).toHaveLength(1);
+    expect(localStorage.getItem('garagem-encontros:credenciais')).toBe('["abc"]');
+  });
+});
+
+describe('desafio do portfólio', () => {
+  afterEach(() => localStorage.clear());
+
+  it('abre no encontro lotado, com a ficha pronta, e deixa tentar', async () => {
+    const { http, click, text, settle, fixture, button, page, answer } = await open([summer, hills], [], true);
+    expect(text('.board h2')).toBe('Subida da serra');
+    expect(text('.board__seats')).toContain('Lotado, 18 de 18');
+    expect(button('Quero ir mesmo assim').disabled).toBe(false);
+    expect(page.querySelector<HTMLInputElement>('#pass-name')!.value.length).toBeGreaterThan(3);
+
+    await click('Confirmar presença');
+    http.expectOne('/events/4/registrations').flush({ message: 'Event is full' }, { status: 409, statusText: 'Conflict' });
+    await settle();
+    await answer([summer, hills]);
+    await fixture.whenStable();
+    expect(text('.card__state strong')).toBe('Credencial barrada');
+  });
+
+  it('não mistura as credenciais do desafio com as que a pessoa já tinha', async () => {
+    localStorage.setItem('garagem-encontros:credenciais', '["abc"]');
+    const { http } = setup(true);
+    TestBed.inject(Meets).refresh();
+    http.expectOne('/events').flush([summer]);
+    http.expectOne('/categories').flush([trackDay]);
+    http.verify();
     expect(localStorage.getItem('garagem-encontros:credenciais')).toBe('["abc"]');
   });
 });

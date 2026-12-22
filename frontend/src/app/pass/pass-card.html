@@ -2,8 +2,8 @@
   <path d="M0 0H38L104 190H80Z" fill="#c56c00" /><path d="M142 0H180L100 190H76Z" fill="#ffa51f" /><path d="M150 0H154L92 190H89ZM166 0H170L98 190H95Z" fill="#ffd08a" />
 </svg>
 <!-- Mudou a situação: a credencial balança uma vez -->
-@for (moment of [(pass()?.id ?? '') + (pass()?.status ?? '')]; track moment) {
-  <article class="card" [class.card--draft]="!pass()" [class.card--off]="pass()?.status === 'CANCELLED'" aria-label="Credencial">
+@for (moment of [(pass()?.id ?? '') + (pass()?.status ?? '') + refused()]; track moment) {
+  <article class="card" [class.card--draft]="!pass()" [class.card--off]="pass()?.status === 'CANCELLED'" [class.card--refused]="refused()" aria-label="Credencial">
     <span class="card__slot"></span>
     <h3>{{ meet().name }}</h3>
     <p class="card__when">{{ text.capital(text.fullDate(meet().eventDate)) }}</p>
@@ -19,6 +19,7 @@
       }
       @if (pass()?.car; as reserved) { <span class="card__plate">{{ text.plate(reserved.licensePlateId) }}</span> }
     </div>
+    @if (refused()) { <span class="card__stamp">{{ full() ? 'Lotado' : 'Recusado' }}</span> }
     <div class="card__state" [attr.data-tone]="state().tone" role="status">
       <strong>{{ state().title }}</strong>
       <span>{{ state().text }}</span>

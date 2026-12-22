@@ -32,7 +32,8 @@
               }
             </fieldset>
           }
-          <button type="submit" class="botao botao--grande" [disabled]="busy() || meet.registrations >= meet.capacity">{{ meet.registrations >= meet.capacity ? 'Este encontro lotou' : 'Confirmar presença' }}</button>
+          <button type="submit" class="botao botao--grande" [disabled]="busy() || (meet.registrations >= meet.capacity && !dare)">{{ meet.registrations >= meet.capacity && !dare ? 'Este encontro lotou' : 'Confirmar presença' }}</button>
+          @if (refused()) { <p class="campo__erro" role="alert">{{ meets.notice()?.text }}</p> }
         </form>
       }
 
@@ -47,6 +48,6 @@
         </div>
       }
     </div>
-    <app-pass-card [meet]="meet" [draft]="draft()" [pass]="meets.pass()" />
+    <app-pass-card [meet]="meet" [draft]="draft()" [pass]="meets.pass()" [refused]="refused()" />
   </div>
 }
