@@ -14,7 +14,7 @@
           <ellipse cx="320" cy="230" rx="280" ry="8" fill="#0a0f28" fill-opacity=".22" />
           <g appCarSide [kind]="car.kind" [color]="car.color"></g>
         </svg>
-      } @else {
+      } @else if (!refused()) {
         <p>Sem carro da Locadora</p>
       }
       @if (pass()?.car; as reserved) { <span class="card__plate">{{ text.plate(reserved.licensePlateId) }}</span> }
