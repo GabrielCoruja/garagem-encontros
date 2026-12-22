@@ -1,0 +1,25 @@
+<dialog #dialog aria-labelledby="editor-title">
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <h2 id="editor-title" class="titulo">{{ editing() ? 'Mudar o encontro' : 'Novo encontro' }}</h2>
+    <div class="campo wide"><label for="meet-name">Nome</label><input id="meet-name" formControlName="name" maxlength="60" [attr.aria-invalid]="!!errors()['name']" aria-describedby="meet-name-wrong" /><span id="meet-name-wrong" class="campo__erro">{{ errors()['name'] }}</span></div>
+    <div class="campo"><label for="meet-date">Dia e hora</label><input id="meet-date" type="datetime-local" formControlName="eventDate" [attr.aria-invalid]="!!errors()['eventDate']" aria-describedby="meet-date-wrong" /><span id="meet-date-wrong" class="campo__erro">{{ errors()['eventDate'] }}</span></div>
+    <div class="campo"><label for="meet-capacity">Vagas</label><input id="meet-capacity" type="number" min="1" inputmode="numeric" formControlName="capacity" [attr.aria-invalid]="!!errors()['capacity']" aria-describedby="meet-capacity-wrong" /><span id="meet-capacity-wrong" class="campo__erro">{{ errors()['capacity'] }}</span></div>
+    <div class="campo wide"><label for="meet-location">Lugar</label><input id="meet-location" formControlName="location" [attr.aria-invalid]="!!errors()['location']" aria-describedby="meet-location-wrong" /><span id="meet-location-wrong" class="campo__erro">{{ errors()['location'] }}</span></div>
+    <div class="campo wide"><label for="meet-text">Texto do cartaz</label><textarea id="meet-text" rows="3" maxlength="300" formControlName="description"></textarea><span class="campo__erro">{{ errors()['description'] }}</span></div>
+    <fieldset class="wide">
+      <legend>Tipo</legend>
+      <div class="types">
+        @for (category of meets.categories(); track category.id) {
+          <label><input type="checkbox" [checked]="chosen().has(category.id)" (change)="toggle(category.id)" /><span>{{ category.name }}</span></label>
+        }
+      </div>
+      <span class="campo__erro">{{ errors()['categoryIds'] }}</span>
+    </fieldset>
+    @if (editing() && editing()!.registrations > 0) { <p class="wide menor apagado">Se o dia mudar, quem pediu carro volta para a fila da Locadora.</p> }
+    @if (meets.notice()?.tone === 'bad') { <p class="wide campo__erro" role="alert">{{ meets.notice()?.text }}</p> }
+    <div class="wide act">
+      <button type="submit" class="botao" [disabled]="busy()">{{ editing() ? 'Salvar mudanças' : 'Pôr na temporada' }}</button>
+      <button type="button" class="botao botao--vidro" (click)="close()">Fechar</button>
+    </div>
+  </form>
+</dialog>

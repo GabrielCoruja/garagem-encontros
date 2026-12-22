@@ -1,0 +1,46 @@
+:host { display: block; }
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 30px clamp(28px, 4vw, 72px); align-items: start; }
+.desk__left { display: grid; gap: 18px; padding-top: 34px; }
+.desk__act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.link { min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .26em; cursor: pointer; }
+.link:hover { text-decoration-thickness: 3px; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+form > :not(.campo) { grid-column: 1 / -1; justify-self: start; }
+
+.switch { position: relative; display: inline-flex; align-items: center; gap: 14px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.switch span { width: 62px; height: 34px; border-radius: 17px; background: var(--vidro); box-shadow: inset 0 0 0 1.5px #56639b; transition: background-color .16s; }
+.switch span::after { content: ""; display: block; width: 26px; height: 26px; margin: 4px; border-radius: 50%; background: #8e99bb; transition: transform .16s, background-color .16s; }
+.switch input:checked + span { background: var(--led-ambar); box-shadow: none; }
+.switch input:checked + span::after { transform: translateX(28px); background: #0a0f28; }
+.switch input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+
+form > .kinds { justify-self: stretch; }
+.kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.kinds legend { padding: 0; margin-bottom: 10px; font-weight: 600; }
+.kinds label { position: relative; cursor: pointer; }
+.kinds input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.kinds label > span { display: grid; align-content: end; justify-items: center; gap: 6px; height: 100%; min-height: 92px; padding: 12px 12px 10px; border-radius: 16px; background: rgb(5 7 15 / .34); box-shadow: inset 0 0 0 1.5px var(--vidro-linha); font-size: .9688rem; line-height: 1.2; transition: background-color .15s; }
+.kinds label > .kinds__any { align-content: center; text-align: center; font-weight: 600; }
+.kinds svg { width: 100%; max-width: 150px; }
+.kinds input:hover + span { background: rgb(5 7 15 / .6); }
+.kinds input:checked + span { background: var(--led-ambar); color: #0a0f28; box-shadow: none; font-weight: 650; }
+.kinds input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+
+.mine { margin-top: 18px; padding-top: 22px; border-top: 1px solid var(--vidro-linha); }
+.mine ul { list-style: none; margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.mine button { min-height: 44px; padding: 8px 16px 8px 12px; border: 0; border-radius: 12px; background: rgb(5 7 15 / .4); box-shadow: inset 0 0 0 1.5px var(--vidro-linha); color: inherit; font-size: .9688rem; text-align: left; cursor: pointer; }
+.mine button:hover { background: rgb(5 7 15 / .7); }
+.mine button[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--led-ambar); }
+.mine .led { margin-right: 10px; font-size: 20px; vertical-align: -2px; }
+.mine--off { opacity: .55; text-decoration: line-through; }
+
+@media (max-width: 899px) {
+  .desk { grid-template-columns: 1fr; }
+  app-pass-card { justify-self: center; width: 100%; }
+}
+@media (max-width: 560px) {
+  form { grid-template-columns: 1fr; }
+  .kinds { grid-template-columns: 1fr 1fr; }
+  form > .botao { justify-self: stretch; padding-inline: 1em; }
+}

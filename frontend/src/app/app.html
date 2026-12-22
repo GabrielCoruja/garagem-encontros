@@ -1,0 +1,43 @@
+<main>
+  <div class="page">
+    <div class="head">
+      <div>
+        <h1 class="cartaz">A temporada, curva a curva</h1>
+        <p class="abre">Cada parada do circuito é um encontro. Escolha uma, peça a credencial e, se quiser, vá com um carro da Locadora.</p>
+      </div>
+      @if (meets.ready()) {
+        <div class="head__tools">
+          <fieldset class="seletor">
+            <legend class="so-leitor">Destacar um tipo</legend>
+            <label><input type="radio" name="category" [checked]="category() === null" (change)="highlight(null)" /><span>Tudo</span></label>
+            @for (item of meets.categories(); track item.id) {
+              <label><input type="radio" name="category" [checked]="category() === item.id" (change)="highlight(item.id)" /><span>{{ item.name }}</span></label>
+            }
+          </fieldset>
+          <button type="button" class="botao botao--vidro botao--menor" (click)="editor.open(null)">Novo encontro</button>
+        </div>
+      }
+    </div>
+    <p class="notice" [class.notice--bad]="meets.notice()?.tone === 'bad'" role="status">{{ meets.notice()?.text }}</p>
+
+    @if (meets.ready()) {
+      <app-circuit [highlight]="category()">
+        <app-poster (join)="desk.begin()" (edit)="editor.open($event)" />
+      </app-circuit>
+    } @else {
+      <p class="waiting">Acendendo a pista.</p>
+    }
+  </div>
+
+  <section class="paddock">
+    <div class="page">
+      <app-pass-desk #desk />
+      <owl-mail system="meets" limit="4" empty="Confirme uma presença para a coruja levar a primeira mensagem."></owl-mail>
+      <footer class="foot">
+        <p>Tela em Angular, API em Java e Spring Boot, MySQL e RabbitMQ. <a href="https://github.com/GabrielCoruja/garagem-encontros">Código no GitHub</a></p>
+        <p>Um projeto de <a href="https://gabrielcoruja.github.io/">Gabriel Dalseco</a></p>
+      </footer>
+    </div>
+  </section>
+</main>
+<app-editor #editor />

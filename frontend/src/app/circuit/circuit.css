@@ -1,0 +1,50 @@
+:host { display: block; position: relative; }
+.lap { position: relative; }
+.lap svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.road { fill: none; stroke: #0e1430; stroke-width: calc(var(--road) * 1px); stroke-linejoin: round; }
+.road--glow { stroke: #2440d8; stroke-opacity: .15; stroke-width: calc(var(--road) * 1.9px); }
+.road--haze { stroke: #2440d8; stroke-opacity: .1; stroke-width: calc(var(--road) * 3px); }
+.road--edge { stroke: #2c3a78; stroke-width: calc(var(--road) * 1.05px); }
+.road--middle { stroke: #a9bcff; stroke-opacity: .28; stroke-width: calc(var(--road) * .035px); stroke-dasharray: calc(var(--road) * .3) calc(var(--road) * .34); }
+.curb { fill: none; stroke: #eceff6; stroke-width: calc(var(--road) * .12px); }
+.curb--red { stroke: #e23a24; stroke-dasharray: calc(var(--road) * .2) calc(var(--road) * .2); }
+.leds { fill: none; stroke: #7d93ff; stroke-opacity: .42; stroke-width: calc(var(--road) * .068px); stroke-linecap: round; stroke-dasharray: 0 calc(var(--road) * .2); }
+.leds--on { stroke: var(--led-ambar); stroke-opacity: 1; }
+.covered { fill: none; stroke: #fff; stroke-width: calc(var(--road) * 1.5px); stroke-dasharray: 0 2; }
+
+.gates { list-style: none; margin: 0; padding: 0; }
+.gates li { position: absolute; width: 0; height: 0; }
+.gates button { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: #dfe6fb; cursor: pointer; text-align: left; }
+.gates button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 50%; }
+.gate__light { position: absolute; inset: 15px; border-radius: 50%; background: var(--led-azul); box-shadow: 0 0 0 5px rgb(5 7 15 / .8), 0 0 18px 4px rgb(79 149 255 / .6); transition: background-color .2s; }
+button[aria-pressed="true"] .gate__light { visibility: hidden; }
+/* O rótulo encosta na pista pelo lado de fora, em qualquer curva */
+.gate__label {
+  position: absolute; left: calc(24px + var(--nx) * 50px); top: calc(24px + var(--ny) * 50px);
+  transform: translate(calc(-50% + var(--nx) * 50%), calc(-50% + var(--ny) * 50%));
+  display: grid; justify-items: start; gap: 1px; width: 136px; padding: 7px 8px 8px 12px; border-radius: 12px;
+  background: rgb(17 23 47 / .86); box-shadow: inset 0 0 0 1px var(--vidro-linha); line-height: 1.2; transition: background-color .15s, color .15s, opacity .2s;
+}
+.gate__label .led { font-size: 20px; }
+.gate__label strong { font: 600 .9375rem/1.22 var(--fonte-titulo); letter-spacing: -.015em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+button:hover .gate__label { background: #1b2348; }
+button[aria-pressed="true"] .gate__label { background: var(--led-ambar); color: #0a0f28; box-shadow: none; }
+button[aria-pressed="true"] .gate__label .led { color: #0a0f28; }
+.gate--off .gate__label, .gate--off .gate__light { opacity: .34; }
+
+.lap__days { display: none; }
+.infield { position: absolute; left: 20%; right: 23%; top: 31%; bottom: 23%; display: grid; align-content: center; }
+
+.lap--compact { max-width: 560px; margin-inline: auto; }
+.lap--compact + .infield { position: static; margin-top: 18px; }
+.lap--compact .gate__label { width: 50px; left: calc(24px + var(--nx) * 24px); top: calc(24px + var(--ny) * 24px); padding: 5px 0 4px; justify-items: center; border-radius: 10px; }
+.lap--compact .gate__label .led { width: 36px; white-space: normal; text-align: center; line-height: 1.02; }
+.lap--compact .gate__label strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lap--compact .gate__light { inset: 18px; box-shadow: 0 0 0 3px rgb(5 7 15 / .8), 0 0 12px 2px rgb(79 149 255 / .6); }
+.lap--compact .lap__days { position: absolute; left: 51%; top: 52%; translate: -50% -50%; display: grid; justify-items: center; gap: 2px; font-weight: 600; color: #b6c2f0; }
+.lap--compact .lap__days .led { font-size: 60px; }
+@media (min-width: 900px) and (max-width: 1279px) {
+  :host { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 40px; }
+  .lap--compact { width: 100%; }
+}

@@ -1,1 +1,5 @@
-@import 'ngx-toastr/toastr';
+/* Encontros: vidro preto, pista com borda de LED e credencial de cerâmica. Usa os tokens e as peças do Ninho. */
+@layer pagina {
+  body { --largura: 1640px; background: #05070f; }
+  garage-bar:not(:defined) { display: block; min-height: 60px; background: #05070f; }
+}

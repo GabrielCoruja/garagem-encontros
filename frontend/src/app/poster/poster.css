@@ -1,0 +1,17 @@
+:host { display: block; }
+.board { display: grid; gap: 10px; }
+.board__when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; font-size: 1.0625rem; color: #c9d3f6; }
+.board__when .led { font-size: 20px; }
+.board__screen { overflow: hidden; }
+.board__screen h2 { display: block; letter-spacing: 0; white-space: normal; text-wrap: initial; animation: rola .5s steps(12); }
+@keyframes rola { from { transform: translateY(100%); } }
+.board__where { line-height: 1.45; color: #c9d3f6; max-width: 46em; }
+.board__where strong { color: #fff; }
+.board__seats { display: grid; gap: 6px; margin-top: 2px; font-size: .9688rem; }
+.board__act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 6px; }
+.link { min-height: 32px; padding: 0; border: 0; background: none; color: #dfe6fb; font: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .26em; cursor: pointer; }
+.link:hover { text-decoration-thickness: 3px; }
+.board__sure { display: inline-flex; gap: 14px; align-items: center; color: var(--led-ambar); }
+@media (max-width: 899px) {
+  .board__screen h2 { font-size: 30px !important; }
+}

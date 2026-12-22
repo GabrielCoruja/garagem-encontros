@@ -1,0 +1,28 @@
+@if (meets.selected()) {
+  <!-- Lista de um item só: trocar de encontro recria o painel, e as letras rolam como em um letreiro -->
+  @for (meet of [meets.selected()!]; track meet.id) {
+    <article class="board" [attr.aria-label]="meet.name">
+      <p class="board__when">{{ text.capital(text.fullDate(meet.eventDate)) }}<span class="led led--azul led--limpo">{{ text.countdown(meet.eventDate) }}</span></p>
+      <div class="board__screen"><h2 class="led" [style.font-size.px]="size(meet.name)">{{ meet.name }}</h2></div>
+      <p class="board__where"><strong>{{ meet.location }}</strong>@if (meet.description) {<span>. {{ meet.description }}</span>}</p>
+      <div class="board__seats">
+        <app-seats [capacity]="meet.capacity" [taken]="meet.registrations" [mine]="mine()" />
+        <p>{{ text.placesText(meet.capacity, meet.registrations) }} de {{ meet.capacity }}</p>
+      </div>
+      <div class="board__act">
+        <button type="button" class="botao" [disabled]="meet.registrations >= meet.capacity" (click)="join.emit()">{{ meet.registrations >= meet.capacity ? 'Sem vagas' : 'Quero ir' }}</button>
+        @if (asking()) {
+          <span class="board__sure">Tirar da temporada? <button type="button" class="link" (click)="remove()">Tirar</button> <button type="button" class="link" (click)="ask(null)">Deixar</button></span>
+        } @else {
+          <button type="button" class="link" (click)="edit.emit(meet.id)">Editar</button>
+          <button type="button" class="link" (click)="ask(meet.id)">Tirar da temporada</button>
+        }
+      </div>
+    </article>
+  }
+} @else {
+  <div class="board">
+    <h2 class="subtitulo">Nenhum encontro marcado</h2>
+    <div class="board__act"><button type="button" class="botao" (click)="edit.emit(null)">Marcar o primeiro</button></div>
+  </div>
+}

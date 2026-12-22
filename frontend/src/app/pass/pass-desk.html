@@ -1,0 +1,52 @@
+@if (meet(); as meet) {
+  <div class="desk">
+    <div class="desk__left">
+      @if (meets.pass(); as pass) {
+        <h2 class="titulo">{{ pass.status === 'CANCELLED' ? 'Fica para a próxima' : 'Nos vemos na pista, ' + text.firstName(pass.attendeeName) }}</h2>
+        @switch (pass.status) {
+          @case ('WAITING_CAR') { <p class="abre">O pedido do carro saiu daqui como mensagem. Quando a Locadora responder, a credencial muda sozinha, sem recarregar a página.</p> }
+          @case ('CANCELLED') { <p class="abre">A vaga foi liberada e, se havia um carro reservado, a Locadora já foi avisada.</p> }
+          @default { <p class="abre">A credencial fica guardada neste navegador. É só voltar a esta página.</p> }
+        }
+        <div class="desk__act">
+          <button type="button" class="botao" (click)="begin()">Inscrever outra pessoa</button>
+          @if (pass.status === 'CANCELLED') {
+            <button type="button" class="link" (click)="meets.forget(pass)">Tirar da lista</button>
+          } @else {
+            <button type="button" class="link" (click)="meets.leave(pass)">Desistir da inscrição</button>
+          }
+        </div>
+      } @else {
+        <h2 class="titulo">Sua credencial</h2>
+        <p class="abre">{{ isDemo ? 'Demonstração: o que você escrever fica só no seu navegador.' : 'Preencha e veja a credencial tomar forma.' }} <button type="button" class="link" (click)="fillExample()">Usar um nome de exemplo</button></p>
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="campo"><label for="pass-name">Nome</label><input #nameField id="pass-name" formControlName="attendeeName" autocomplete="name" [attr.aria-invalid]="!!errors()['attendeeName']" aria-describedby="pass-name-wrong" /><span id="pass-name-wrong" class="campo__erro">{{ errors()['attendeeName'] }}</span></div>
+          <div class="campo"><label for="pass-email">E-mail</label><input id="pass-email" type="email" formControlName="email" autocomplete="email" [attr.aria-invalid]="!!errors()['email']" aria-describedby="pass-email-wrong" /><span id="pass-email-wrong" class="campo__erro">{{ errors()['email'] }}</span></div>
+          <label class="switch"><input type="checkbox" formControlName="needsCar" /><span></span>Quero um carro da Locadora</label>
+          @if (draft().needsCar) {
+            <fieldset class="kinds">
+              <legend>Que tipo de carro?</legend>
+              <label><input type="radio" formControlName="preferredCategory" [value]="null" /><span class="kinds__any">Qualquer um</span></label>
+              @for (option of kinds; track option[0]) {
+                <label><input type="radio" formControlName="preferredCategory" [value]="option[0]" /><span><svg viewBox="0 0 640 236" aria-hidden="true"><g appCarSide [kind]="option[0]"></g></svg>{{ option[1] }}</span></label>
+              }
+            </fieldset>
+          }
+          <button type="submit" class="botao botao--grande" [disabled]="busy() || meet.registrations >= meet.capacity">{{ meet.registrations >= meet.capacity ? 'Este encontro lotou' : 'Confirmar presença' }}</button>
+        </form>
+      }
+
+      @if (meets.passes().length > 0) {
+        <div class="mine">
+          <h3 class="subtitulo">Credenciais deste navegador</h3>
+          <ul>
+            @for (item of meets.passes(); track item.id) {
+              <li><button type="button" [attr.aria-pressed]="item.id === meets.pass()?.id" [class.mine--off]="item.status === 'CANCELLED'" (click)="open(item)"><span class="led led--limpo" aria-hidden="true">{{ text.ledDay(item.event.eventDate) }}</span><strong>{{ text.firstName(item.attendeeName) }}</strong> {{ item.event.name }}</button></li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+    <app-pass-card [meet]="meet" [draft]="draft()" [pass]="meets.pass()" />
+  </div>
+}

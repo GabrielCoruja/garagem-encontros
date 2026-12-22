@@ -1,59 +1,48 @@
+# Sobe só os Encontros, com o banco e o RabbitMQ deles.
+# Para os quatro sistemas juntos, use o repositório garagem-central.
 services:
-  app_frontend:
-    build:
-      context: ./culturalevents-frontend
-      dockerfile: Dockerfile
-    container_name: app-cultural-events-frontend
-    ports:
-      - "4200:80"
-    depends_on:
-      app_backend:
-        condition: service_healthy
-    networks:
-      - frontend
-
-  app_backend:
-    build:
-      context: ./culturalevents-backend
-      dockerfile: Dockerfile
-    container_name: app-cultural-events
-    ports:
-      - "8080:8080"
-    depends_on:
-      mysqldb:
-        condition: service_healthy
+  frontend:
+    build: frontend
+    ports: ["8084:80"]
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysqldb:3306/cultural_events_db
+      GARAGEM_CONFIG: '{"api":"http://localhost:3004","central":"https://gabrielcoruja.github.io/garagem-central/"}'
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  backend:
+    build: backend
+    ports: ["3004:3004"]
+    environment:
+      SPRING_PROFILE: prod
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/meets
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: password
-      SPRING_PROFILES_ACTIVE: prod
-    healthcheck:
-      # Testa se a porta 8080 aceita conexão usando só o bash (a imagem não tem lsof/curl)
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/8080"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-      start_period: 20s
-    networks:
-      - backend
-      - frontend
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
 
-  mysqldb:
+  db:
     image: mysql:8.4
-    ports:
-      - "3306:3306"
     environment:
+      MYSQL_DATABASE: meets
       MYSQL_ROOT_PASSWORD: password
-      MYSQL_DATABASE: cultural_events_db
-    restart: 'unless-stopped'
+    volumes: ["db:/var/lib/mysql"]
     healthcheck:
-      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    networks:
-      - backend
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-ppassword"]
+      interval: 5s
+      retries: 30
 
-networks:
-  backend:
-  frontend:
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    ports: ["5672:5672", "15672:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  db:

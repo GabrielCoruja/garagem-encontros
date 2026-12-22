@@ -1,0 +1,50 @@
+<div class="lap" [class.lap--compact]="layout().width < 900" [style.aspect-ratio]="layout().width + ' / ' + layout().height">
+  <svg [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height" [style.--road]="layout().road" aria-hidden="true">
+    <defs>
+      <mask id="covered-lap" maskUnits="userSpaceOnUse" x="0" y="0" [attr.width]="layout().width" [attr.height]="layout().height">
+        <path #covered class="covered" [attr.d]="road().d" pathLength="1" />
+      </mask>
+    </defs>
+    <path class="road road--haze" [attr.d]="road().d" /><path class="road road--glow" [attr.d]="road().d" />
+    <path class="road road--edge" [attr.d]="road().d" />
+    <path class="road" [attr.d]="road().d" />
+    <path class="road road--middle" [attr.d]="road().d" />
+    @for (curb of road().curbs; track $index) {
+      <path class="curb" [attr.d]="curb" /><path class="curb curb--red" [attr.d]="curb" />
+    }
+    @for (edge of road().edges; track $index) {
+      <path class="leds" [attr.d]="edge" />
+    }
+    <g mask="url(#covered-lap)">
+      @for (edge of road().edges; track $index) {
+        <path class="leds leds--on" [attr.d]="edge" />
+      }
+    </g>
+    <!-- Largada -->
+    <g [attr.transform]="road().start + ' scale(' + layout().road / 62 + ')'">
+      @for (row of [0, 1, 2, 3, 4, 5]; track row) {
+        <rect [attr.x]="row % 2 ? 0 : -9" [attr.y]="-27 + row * 9" width="9" height="9" fill="#eceff6" /><rect [attr.x]="row % 2 ? -9 : 0" [attr.y]="-27 + row * 9" width="9" height="9" fill="#05070f" />
+      }
+    </g>
+    <g #car class="car"><g appCarTop [attr.transform]="'scale(' + layout().car + ') translate(-50 -100)'"></g></g>
+  </svg>
+
+  <ol class="gates" aria-label="Encontros da temporada">
+    @for (gate of gates(); track gate.meet.id) {
+      <li [style.left.%]="gate.left" [style.top.%]="gate.top" [style.--nx]="gate.nx" [style.--ny]="gate.ny">
+        <button type="button" [class.gate--off]="!matches(gate.meet)" [attr.aria-pressed]="gate.meet.id === selectedId()" (click)="meets.selectedId.set(gate.meet.id)">
+          <span class="gate__light"></span>
+          <span class="gate__label">
+            <span class="led led--limpo" aria-hidden="true">{{ text.ledDay(gate.meet.eventDate).slice(0, 2) }} <span>{{ text.ledDay(gate.meet.eventDate).slice(3) }}</span></span>
+            <strong>{{ gate.meet.name }}</strong><span class="so-leitor">, {{ text.fullDate(gate.meet.eventDate) }}</span>
+          </span>
+        </button>
+      </li>
+    }
+  </ol>
+
+  @if (meets.selected(); as meet) {
+    <p class="lap__days" aria-hidden="true"><span class="led led--limpo">{{ text.daysUntil(meet.eventDate) }}</span>{{ text.daysUntil(meet.eventDate) === 1 ? 'dia' : 'dias' }}</p>
+  }
+</div>
+<div class="infield"><ng-content /></div>

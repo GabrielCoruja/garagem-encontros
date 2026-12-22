@@ -1,0 +1,29 @@
+:host { position: relative; display: block; max-width: 400px; padding-top: 96px; }
+/* A fita desce do alto da seção e prende no furo da credencial */
+.lanyard { position: absolute; left: 50%; top: -88px; width: 180px; height: 200px; translate: -50% 0; pointer-events: none; }
+.card { position: relative; display: grid; gap: 4px; padding: 56px 24px 24px; border-radius: 28px; color-scheme: light; color: #0a0f28; background: linear-gradient(150deg, #fff, #e6eaf4 55%, #c3cbdf); box-shadow: inset 0 0 0 1.5px #fff, 0 30px 50px -24px #000; transform-origin: 50% -90px; animation: balanca 1.5s ease-out; }
+@keyframes balanca { 0% { transform: rotate(5deg); } 28% { transform: rotate(-3.4deg); } 52% { transform: rotate(2deg); } 76% { transform: rotate(-.9deg); } 100% { transform: none; } }
+.card__slot { position: absolute; left: 50%; top: 18px; width: 72px; height: 16px; translate: -50% 0; border-radius: 8px; background: #0b1658; box-shadow: inset 0 3px 4px #000, 0 1.5px 0 #fff; }
+.card__slot::after { content: ""; position: absolute; left: 26px; top: -14px; width: 20px; height: 24px; border-radius: 6px; background: linear-gradient(90deg, #8e99bb, #f4f6fc 40%, #6d789c); }
+h3 { font-size: 1.375rem; line-height: 1.12; }
+.card__when { font-size: .9688rem; color: #3b4468; }
+.card__screen { margin-top: 12px; padding: 16px 16px 14px; border-radius: 16px; background: var(--vidro); text-align: center; overflow: hidden; }
+.card__car { position: relative; display: grid; place-items: center; min-height: 142px; margin-top: 8px; }
+.card__car svg { display: block; width: 100%; }
+.card__car p { color: #3b4468; }
+.ghost { opacity: .3; filter: grayscale(1); }
+.card__plate { position: absolute; right: 0; top: 4px; padding: 9px 9px 4px; border-radius: 6px; background: linear-gradient(#1553bd 0 5px, #fff 5px); box-shadow: 0 0 0 1px #aab4cf; font: 400 .875rem/1.2 var(--fonte-codigo); }
+.card__state { display: grid; gap: 2px; margin-top: 6px; padding: 12px 16px 13px 38px; position: relative; border-radius: 14px; background: #fff; line-height: 1.35; }
+.card__state::before { content: ""; position: absolute; left: 15px; top: 19px; width: 11px; height: 11px; border-radius: 50%; background: #8e99bb; }
+.card__state strong { font: 600 1.0625rem/1.25 var(--fonte-titulo); }
+.card__state span { font-size: .9375rem; color: #3b4468; }
+[data-tone="good"]::before { background: #2f6fe0; box-shadow: 0 0 0 4px rgb(47 111 224 / .22); }
+[data-tone="bad"]::before { background: #e23a24; box-shadow: 0 0 0 4px rgb(226 58 36 / .2); }
+[data-tone="wait"]::before { background: #ffa51f; box-shadow: 0 0 0 4px rgb(255 165 31 / .3); animation: pisca 1s infinite steps(2); }
+@keyframes pisca { 50% { opacity: .25; } }
+.card--off { filter: saturate(.35) brightness(.82); }
+.card--off .card__screen .led { color: var(--led-vermelho); }
+/* No celular a credencial fica embaixo do formulário, e a fita não pode cobrir os botões */
+@media (max-width: 899px) {
+  .lanyard { top: 0; height: 112px; mask-image: linear-gradient(transparent, #000 50%); }
+}
