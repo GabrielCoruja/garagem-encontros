@@ -1,6 +1,6 @@
 # 🏁 Encontros da Garagem Coruja
 
-[![CI](https://github.com/GabrielCoruja/garagem-encontros/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielCoruja/garagem-encontros/actions/workflows/ci.yml)
+[![CI](https://github.com/GabrielCoruja/cultural-events/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielCoruja/cultural-events/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot_4.2-6DB33F?style=flat-square&logo=springboot&logoColor=white)
 ![Angular](https://img.shields.io/badge/Angular_21-DD0031?style=flat-square&logo=angular&logoColor=white)
@@ -9,7 +9,7 @@
 
 Track day, arrancada, passeio e exposição. A temporada é um circuito, cada parada é um encontro e um carro percorre a pista até a data escolhida.
 
-Encontros é um dos quatro sistemas da [Garagem Coruja](https://github.com/GabrielCoruja/garagem-central). Cada um tem o próprio servidor e o próprio banco, e eles só conversam por mensagens no RabbitMQ.
+Encontros é um dos quatro sistemas da [Garagem Coruja](https://github.com/GabrielCoruja/GabrielCoruja.github.io/tree/main/garagem-central). Cada um tem o próprio servidor e o próprio banco, e eles só conversam por mensagens no RabbitMQ.
 
 **Abra a demonstração: https://gabrielcoruja.github.io/garagem-encontros/**
 
@@ -48,8 +48,8 @@ O formato das mensagens é o [CloudEvents](https://cloudevents.io/), e os testes
 Com Docker:
 
 ```sh
-git clone https://github.com/GabrielCoruja/garagem-encontros.git
-cd garagem-encontros
+git clone https://github.com/GabrielCoruja/cultural-events.git
+cd cultural-events
 docker compose up --build
 ```
 
@@ -60,7 +60,7 @@ docker compose up --build
 | http://localhost:3004/swagger-ui/index.html | Documentação da API |
 | http://localhost:15672 | Painel do RabbitMQ (guest, guest) |
 
-Só com os Encontros no ar, os pedidos de carro ficam esperando a Locadora. Para ver a conversa inteira, use o [garagem-central](https://github.com/GabrielCoruja/garagem-central), que sobe os quatro sistemas juntos.
+Só com os Encontros no ar, os pedidos de carro ficam esperando a Locadora. Para ver a conversa inteira, use a [central](https://github.com/GabrielCoruja/GabrielCoruja.github.io/tree/main/garagem-central), que sobe os quatro sistemas juntos.
 
 <details>
   <summary>Sem Docker, com banco na memória</summary>
