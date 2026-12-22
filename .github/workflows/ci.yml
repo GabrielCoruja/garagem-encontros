@@ -33,7 +33,7 @@ jobs:
           java-version: 21
           cache: maven
       - name: Checkstyle, build e testes
-        run: ./mvnw -B -ntp verify
+        run: mvn -B -ntp verify # o Maven que já vem na máquina: o wrapper baixa outro a cada vez, e o repositório central às vezes recusa
       - name: Partida com MySQL e RabbitMQ
         env:
           SPRING_PROFILE: prod
