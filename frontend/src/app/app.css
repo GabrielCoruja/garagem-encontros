@@ -17,3 +17,13 @@ owl-mail { margin-top: clamp(40px, 7vh, 70px); }
 @media (max-width: 1420px) { .head__tools { flex-flow: row wrap; align-items: center; } app-circuit { margin-top: 56px; } }
 @media (max-width: 1279px) { app-circuit { margin-top: 24px; } }
 @media (max-width: 899px) { .head__tools { width: 100%; } }
+/* Notebook: a tela é larga e baixa, e o botão do cartaz precisa aparecer sem rolar */
+@media (min-width: 1280px) and (max-height: 820px) {
+  .head { display: grid; grid-template: "nome tipos tipos" auto "abre abre novo" auto / auto 1fr auto; align-items: center; gap: 0 24px; padding-top: 12px; }
+  .head > div { display: contents; }
+  .head .cartaz { grid-area: nome; font-size: 2.4rem; margin: 0; }
+  .head .abre { grid-area: abre; max-width: none; align-self: start; }
+  .head .seletor { grid-area: tipos; justify-self: end; }
+  .head .botao { grid-area: novo; justify-self: end; margin-top: 6px; }
+  app-circuit { margin-top: 8px; }
+}

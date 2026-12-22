@@ -15,3 +15,7 @@
 @media (max-width: 899px) {
   .board__screen h2 { font-size: 30px !important; }
 }
+@media (min-width: 1280px) and (max-height: 820px) {
+  .board { gap: 7px; }
+  .board__seats { gap: 3px; }
+}
