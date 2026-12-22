@@ -1,6 +1,6 @@
 # 🏁 Encontros da Garagem Coruja
 
-[![CI](https://github.com/GabrielCoruja/cultural-events/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielCoruja/cultural-events/actions/workflows/ci.yml)
+[![CI](https://github.com/GabrielCoruja/garagem-encontros/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielCoruja/garagem-encontros/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot_4.2-6DB33F?style=flat-square&logo=springboot&logoColor=white)
 ![Angular](https://img.shields.io/badge/Angular_21-DD0031?style=flat-square&logo=angular&logoColor=white)
@@ -48,8 +48,8 @@ O formato das mensagens é o [CloudEvents](https://cloudevents.io/), e os testes
 Com Docker:
 
 ```sh
-git clone https://github.com/GabrielCoruja/cultural-events.git
-cd cultural-events
+git clone https://github.com/GabrielCoruja/garagem-encontros.git
+cd garagem-encontros
 docker compose up --build
 ```
 
