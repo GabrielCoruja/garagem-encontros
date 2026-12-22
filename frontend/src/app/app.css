@@ -27,3 +27,9 @@ owl-mail { margin-top: clamp(40px, 7vh, 70px); }
   .head .botao { grid-area: novo; justify-self: end; margin-top: 6px; }
   app-circuit { margin-top: 8px; }
 }
+@media (min-width: 900px) and (max-width: 1279px) and (max-height: 820px) {
+  .head { padding-top: 14px; row-gap: 8px; }
+  .head .cartaz { font-size: 2.3rem; margin-bottom: 3px; }
+  .head .abre { max-width: none; }
+  app-circuit { margin-top: 8px; }
+}
